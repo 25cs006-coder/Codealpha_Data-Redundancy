@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Data Redundancy Removal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #002366; /* Dark blue background */
+            margin: 40px;
+            text-align: center;
+            color: white;
+        }
+
+        h1 {
+            color: #fcbad3; /* Baby pink text for heading */
+        }
+
+        form {
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            width: 250px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #e60073; /* Dark pink button */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #ff3385; /* Slightly lighter pink on hover */
+        }
+
+        p {
+            font-weight: bold;
+            margin-top: 10px;
+            color: #ff3333;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        ul li {
+            background-color: white;
+            margin: 5px auto;
+            padding: 10px;
+            width: 300px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            text-align: left;
+            color: black; /* Black text for stored data */
+        }
+
+        h2 {
+            margin-top: 40px;
+            color: #fcbad3; /* Baby pink text for subheading */
+        }
+    </style>
+</head>
+<body>
+    <h1>🧹 Data Redundancy Removal System</h1>
+
+    <form action="/submit" method="post">
+        <input type="text" name="data_input" placeholder="Enter data" required>
+        <button type="submit">Submit</button>
+    </form>
+    <form action="/clear" method="post">
+    <button type="submit" style="background-color: red; color: white; padding: 10px 20px; border: none; border-radius: 5px;">
+        Refresh (Clear All Data)
+    </button>
+</form>
+
+    <p>{{ message }}</p>
+
+    <h2>Stored Unique Data:</h2>
+    <ul>
+        {% for item in data %}
+            <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
